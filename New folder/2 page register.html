@@ -39,7 +39,7 @@
                     <h3>
                         <P>
                             Email Address:
-                            <input type="email" id="password" placeholder="Enter your Email Address" style="width: 50%; padding: 12px; font-size: 16px; margin-bottom: 15px;">
+                            <input type="email" id="email" placeholder="Enter your Email Address" style="width: 50%; padding: 10px; font-size: 16px;">
                             <br>
                         </P>
                     </h3>
@@ -53,24 +53,22 @@
                     <h3>
                         <p>
                             Password:
-                            <input type="password" placeholder="Enter your Password" style="width: 50%; padding: 12px; font-size: 16px; margin-bottom: 15px;">
+                            <input type="password" id="password" placeholder="Enter your Password" style="width: 50%; padding: 10px; font-size: 16px;">
                             <br>
                         </p>
                     </h3>
                     <h3>
                         <p>
                             Confirm Password:
-                            <input type="password" placeholder="Enter your Confirm Password" style="width: 50%; padding: 12px; font-size: 16px; margin-bottom: 15px;">
+                            <input type="password" id="confirmPassword" placeholder="Enter your Confirm Password" style="width: 50%; padding: 10px; font-size: 16px;">
                             <br>
                         </p>
                     </h3>
                     <h3>
                         <p>
-                            <a href="2.1 ACCONT HAVE BENN CRATED.HTML">
-                                <button style="width: 50%; padding: 10px; font-size: 16px;">
-                                    Create Account
-                                </button>
-                            </a>
+                            <button type="button" id="registerBtn" style="width: 50%; padding: 10px; font-size: 16px;">
+                              Create Account
+                            </button>
                         </p>
                     </h3>
                     <center>
@@ -79,5 +77,52 @@
                     </center>
                 </form>
             </h1>
+        <script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, createUserWithEmailAndPassword, updateProfile } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDgIHQbllxZPPdq78FXh4dVzF08gcig9Xw",
+    authDomain: "firebaseapp.com",
+    projectId: "medical-management-syste-19600",
+    storageBucket: "medical-management-syste-19600.firebasestorage.app",
+    messagingSenderId: "497747256662",
+    appId: "1:497747256662:web:0e800ad7d9525831f522f7"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  document.getElementById("registerBtn").addEventListener("click", async () => {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (!email || !password) {
+      alert("Please enter your email and password.");
+      return;
+    }
+    if (password.length < 6) {
+      alert("Password must be at least 6 characters long.");
+      return;
+    }
+    if (password !== confirmPassword) {
+      alert("Passwords do not match!");
+      return;
+    }
+
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      if (name) {
+        await updateProfile(userCredential.user, { displayName: name });
+      }
+      window.location.href = "2.1 ACCONT HAVE BENN CRATED.HTML";
+    } catch (error) {
+      alert("Error: " + error.message);
+    }
+  });
+</script>
+
     </BODY>
 </HTML>
