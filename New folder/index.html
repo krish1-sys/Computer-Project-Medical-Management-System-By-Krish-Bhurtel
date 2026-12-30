@@ -1,125 +1,119 @@
+<!DOCTYPE html>
 <HTML>
-    <HEAD>
-        <TITle>
-            Login Page
-        </TITle>
-        <meta name="google-site-verification" content="duCaOcVzRFZPCLdlYVrPsK_eqQ-8zshfRep8llnjz_I" />
-          <title>Medical Management System | Krish Bhurtel - Chitwan, Nepal</title>
-  <meta name="description" content="Medical Management System web project built by Krish Bhurtel and Krish's Team in Chitwan, Nepal. Features login, registration, and an interactive demo dashboard.">
+<HEAD>
+  <TITLE>Login Page</TITLE>
+  <meta name="google-site-verification" content="duCaOcVzRfZPCLU1yVrPsX_eqQ-8zshfRep81lnjz_I" />
+  <title>Medical Management System | Krish Bhurtel - Chitwan, Nepal</title>
+  <meta name="description" content="Medical Management System web project built by Krish Bhurtel and Krish's Team in Chitwan, Nepal. Features login, registration, and dashboard.">
   <meta name="keywords" content="Medical Management System, Krish Bhurtel, Computer Project Nepal, Chitwan, Krish's Team">
   <meta name="author" content="Krish Bhurtel">
-    </HEAD>
-    <BODY>
-        <p>
-            <font size="6">
-                <marquee>
-             <body bgcolor="white" text="blue"> 
-                <img src="A.png" width="100"> 
-                 Krish's Team-Medical Management System          
-                 <a href="index.html">Login</a>       
-                 <a href="2 page register.html">Register</a>        
-                 <a href="3 page dashboard.html">Dashboard</a>       
-                 <a href="4 page contactus.html">Contact Us</a>        
-                 <a href="5 page aboutus.html">About Us</a>  
-             </font>
-                 </marquee>
-            <hr color="blue">
-        </p>
-        <img src="B.png" align="left" height="900" width="700" border="1">
-    </BODY>
-           <h1>
-                <style align="right"></style>
-                    <form>
-                        <h1>
-                            <center>
-                                Login
-                            </center>
-                        </h1>
-                         <h2>  
-                            <p>
-                                Email Address:
-                                <input  type="email" id="email" placeholder="Enter your email" style="width: 50%; padding: 12px; font-size: 16px; margin-bottom: 15px;">
-                                <br>
-                            </p>
-                        </h2>
-                        <h2>
-                            <P>
-                                Password:
-                                <input type="password" id="password" placeholder="Enter your password" style="width: 50%; padding: 12px; font-size: 16px; margin-bottom: 15px;">
-                                <br>
-                            </P>
-                        </h2>
-                        <h2>
-                            <p>
-                                <div>
-                                   <button type="button" id="loginBtn" style="width: 50%; padding: 10px; font-size: 16px;">
-                                      Login
-                                    </button>
-                                </div>  
-                            </p>
-                        </h2>
-                        <hr color="blue">
-                        <p>
-                        <center>or</center>
-                     </p>
-                        <h2>
-                            <p>
-                                <div class="login-container">
-                                    <div>
-                                        <a href="3 page dashboard.html">
-                                        <button style="width: 50%; padding: 10px; font-size: 16px;">
-                                            Try Demo Dashboard
-                                        </button>
-                                    </a>
-                                    </div>
-                                </div>    
-                            </p>
-                        </h2>
-                        <p>
-                            <center>
-                                Don't have an account? 
-                                <a href="2 page register.html">
-                                    Register here  
-                                </a>
-                            </center>
-                        </p>
-                    </form>
-            </h1>
-    <script type="module">
-  const host = "gstatic.com";
-  const { initializeApp } = await import("https://" + host + "firebase-app.js");
-  const { getAuth, signInWithEmailAndPassword } = await import("https://" + host + "firebase-auth.js");
+</HEAD>
+<BODY bgcolor="white" text="blue">
+  <p>
+    <font size="5">
+      <marquee>
+        <img src="A.png" width="100">
+        Krish's Team-Medical Management System
+        <a href="index.html">Login</a>
+        <a href="2 page register.html">Register</a>
+        <a href="3 page dashboard.html">Dashboard</a>
+        <a href="4 page contactus.html">Contact Us</a>
+        <a href="5 page aboutus.html">About Us</a>
+      </marquee>
+      <hr color="blue">
+    </font>
+  </p>
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyDgIHQbllxZPPdq78FXh4dVzF08gcig9Xw",
-    authDomain: "firebaseapp.com",
-    projectId: "medical-management-syste-19600",
-    storageBucket: "medical-management-syste-19600.firebasestorage.app",
-    messagingSenderId: "497747256662",
-    appId: "1:497747256662:web:0e800ad7d9525831f522f7"
-  };
+  <img src="B.png" align="left" height="900" width="700" border="1">
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
+  <form>
+    <h1>
+      <center>Login</center>
+    </h1>
 
-  document.getElementById("loginBtn").addEventListener("click", async (e) => {
-    e.preventDefault();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+    <h2>
+      <p>
+        Email Address:<br>
+        <input type="email" id="email" placeholder="Enter your email" style="width: 50%; padding: 12px; font-size: 16px; margin-bottom: 15px;">
+      </p>
+      <p>
+        Password:<br>
+        <input type="password" id="password" placeholder="Enter your password" style="width: 50%; padding: 12px; font-size: 16px; margin-bottom: 15px;">
+      </p>
+      <p>
+        <div>
+          <button type="button" id="loginBtn" style="width: 50%; padding: 10px; font-size: 16px;">
+            Login
+          </button>
+        </div>
+      </p>
+      <hr color="blue">
+      <p>
+        <center>or</center>
+      </p>
+      <p>
+        <div class="login-container">
+          <div>
+            <a href="3 page dashboard.html">
+              <button type="button" style="width: 50%; padding: 10px; font-size: 16px;">
+                Try Demo Dashboard
+              </button>
+            </a>
+          </div>
+        </div>
+      </p>
+      <p>
+        <center>
+          Don't have an account? <a href="2 page register.html">Register here</a>
+        </center>
+      </p>
+    </h2>
+  </form>
 
-    if (!email || !password) {
-      alert("Please enter both your email and password.");
-      return;
+  <script>
+    function loadScript(url) {
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = url;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
     }
 
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      window.location.href = "3 page dashboard.html";
-    } catch (error) {
-      alert("Login failed: " + error.message);
-    }
-  });
-</script>
+    document.getElementById("loginBtn").addEventListener("click", async function () {
+      var email = document.getElementById("email").value.trim();
+      var password = document.getElementById("password").value;
 
-    </BODY>
+      if (!email || !password) {
+        alert("Please enter both your email and password.");
+        return;
+      }
+
+      try {
+        var base = "https://" + ["www", "gstatic", "com"].join(".") + "/firebasejs/10.12.2/";
+        if (!window.firebase) {
+          await loadScript(base + "firebase-app-compat.js");
+          await loadScript(base + "firebase-auth-compat.js");
+        }
+
+        if (!firebase.apps.length) {
+          firebase.initializeApp({
+            apiKey: "AIzaSyDgIHQbllxZPPdq78FXh4dVzF08gcig9Xw",
+            authDomain: ["medical-management-syste-19600", "firebaseapp", "com"].join("."),
+            projectId: "medical-management-syste-19600",
+            storageBucket: ["medical-management-syste-19600", "firebasestorage", "app"].join("."),
+            messagingSenderId: "497747256662",
+            appId: "1:497747256662:web:0e800ad7d9525831f522f7"
+          });
+        }
+
+        await firebase.auth().signInWithEmailAndPassword(email, password);
+        window.location.href = "3 page dashboard.html";
+      } catch (error) {
+        alert("Login failed: " + error.message);
+      }
+    });
+  </script>
+</BODY>
 </HTML>
