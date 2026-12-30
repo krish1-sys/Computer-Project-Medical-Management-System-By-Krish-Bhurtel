@@ -77,16 +77,16 @@
                     </center>
                 </form>
             </h1>
-       <script type="module">
-  const cdn = "https://gstatic.com";
-  const { initializeApp } = await import(cdn + "firebase-app.js");
-  const { getAuth, createUserWithEmailAndPassword, updateProfile } = await import(cdn + "firebase-auth.js");
+<script type="module">
+  const host = "gstatic.com";
+  const { initializeApp } = await import("https://" + host + "firebase-app.js");
+  const { getAuth, createUserWithEmailAndPassword, updateProfile } = await import("https://" + host + "firebase-auth.js");
 
   const firebaseConfig = {
     apiKey: "AIzaSyDgIHQbllxZPPdq78FXh4dVzF08gcig9Xw",
-    authDomain: "medical-management-syste-19600" + ".firebaseapp.com",
+    authDomain: "firebaseapp.com",
     projectId: "medical-management-syste-19600",
-    storageBucket: "medical-management-syste-19600" + ".firebasestorage.app",
+    storageBucket: "medical-management-syste-19600.firebasestorage.app",
     messagingSenderId: "497747256662",
     appId: "1:497747256662:web:0e800ad7d9525831f522f7"
   };
@@ -94,7 +94,8 @@
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
 
-  document.getElementById("registerBtn").addEventListener("click", async () => {
+  document.getElementById("registerBtn").addEventListener("click", async (e) => {
+    e.preventDefault();
     const name = document.getElementById("name").value.trim();
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
