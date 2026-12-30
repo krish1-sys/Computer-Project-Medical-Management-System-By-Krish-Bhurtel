@@ -1,130 +1,123 @@
+<!DOCTYPE html>
 <HTML>
-    <HEAD>
-        <TITle>
-            Register page
-        </TITle>
-    </HEAD>
-    <BODY>
-        <p>
-            <marquee>
-          <font size="6"> 
-            <body bgcolor="white" text="blue"> 
-                <img src="A.png" width="100">  
-                Krish's Team-Medical Management System          
-                <a href="index.html">Login</a>       
-                <a href="2 page register.html">Register</a>        
-                <a href="3 page dashboard.html">Dashboard</a>       
-                <a href="4 page contactus.html">Contact Us</a>        
-                <a href="5 page aboutus.html">About Us</a>  
-            </font>
-                </marquee>
-            <hr color="blue"> 
-        </p> 
-         <img src="C.png" align="left" height="950" width="700" border="1">
-         <h1>
-            <style align="right"></style>
-                 <form>
-                    <h2>
-                        <center>
-                            Register
-                        </center>
-                    </h2>
-                    <h3>
-                        <p>
-                            Full Name:
-                            <input  type="text" id="name" placeholder="Enter your full Name" style="width: 50%; padding: 12px; font-size: 16px; margin-bottom: 15px;"> 
-                            <br>
-                        </p>
-                    </h3>
-                    <h3>
-                        <P>
-                            Email Address:
-                            <input type="email" id="email" placeholder="Enter your Email Address" style="width: 50%; padding: 10px; font-size: 16px;">
-                            <br>
-                        </P>
-                    </h3>
-                    <h3>
-                        <p>
-                            Phone Number:
-                            <input type="number" placeholder="Enter your Phone Number" style="width: 50%; padding: 12px; font-size: 16px; margin-bottom: 15px;">
-                            <br>
-                        </p>
-                    </h3>                    
-                    <h3>
-                        <p>
-                            Password:
-                            <input type="password" id="password" placeholder="Enter your Password" style="width: 50%; padding: 10px; font-size: 16px;">
-                            <br>
-                        </p>
-                    </h3>
-                    <h3>
-                        <p>
-                            Confirm Password:
-                            <input type="password" id="confirmPassword" placeholder="Enter your Confirm Password" style="width: 50%; padding: 10px; font-size: 16px;">
-                            <br>
-                        </p>
-                    </h3>
-                    <h3>
-                        <p>
-                            <button type="button" id="registerBtn" style="width: 50%; padding: 10px; font-size: 16px;">
-                              Create Account
-                            </button>
-                        </p>
-                    </h3>
-                    <center>
-                        Already have an account?  
-                        <a href="index.html">Login</a>
-                    </center>
-                </form>
-            </h1>
-<script type="module">
-  const host = "gstatic.com";
-  const { initializeApp } = await import("https://" + host + "firebase-app.js");
-  const { getAuth, createUserWithEmailAndPassword, updateProfile } = await import("https://" + host + "firebase-auth.js");
+<HEAD>
+  <TITLE>Register page</TITLE>
+</HEAD>
+<BODY bgcolor="white" text="blue">
+  <p>
+    <font size="5">
+      <marquee>
+        <img src="A.png" width="100">
+        Krish's Team-Medical Management System
+        <a href="index.html">Login</a>
+        <a href="2 page register.html">Register</a>
+        <a href="3 page dashboard.html">Dashboard</a>
+        <a href="4 page contactus.html">Contact Us</a>
+        <a href="5 page aboutus.html">About Us</a>
+      </marquee>
+      <hr color="blue">
+    </font>
+  </p>
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyDgIHQbllxZPPdq78FXh4dVzF08gcig9Xw",
-    authDomain: "firebaseapp.com",
-    projectId: "medical-management-syste-19600",
-    storageBucket: "medical-management-syste-19600.firebasestorage.app",
-    messagingSenderId: "497747256662",
-    appId: "1:497747256662:web:0e800ad7d9525831f522f7"
-  };
+  <img src="C.png" align="left" height="900" width="700" border="1">
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
+  <form>
+    <h1>
+      <center>Register</center>
+    </h1>
 
-  document.getElementById("registerBtn").addEventListener("click", async (e) => {
-    e.preventDefault();
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirmPassword").value;
+    <h2>
+      <p>
+        Full Name:<br>
+        <input type="text" id="name" placeholder="Enter your full name" style="width: 50%; padding: 10px; font-size: 16px;">
+      </p>
+      <p>
+        Email Address:<br>
+        <input type="email" id="email" placeholder="Enter your Email Address" style="width: 50%; padding: 10px; font-size: 16px;">
+      </p>
+      <p>
+        Phone Number:<br>
+        <input type="number" id="phone" placeholder="Enter your Phone Number" style="width: 50%; padding: 10px; font-size: 16px;">
+      </p>
+      <p>
+        Password:<br>
+        <input type="password" id="password" placeholder="Enter your Password" style="width: 50%; padding: 10px; font-size: 16px;">
+      </p>
+      <p>
+        Confirm Password:<br>
+        <input type="password" id="confirmPassword" placeholder="Enter your Confirm Password" style="width: 50%; padding: 10px; font-size: 16px;">
+      </p>
+      <p>
+        <button type="button" id="registerBtn" style="width: 50%; padding: 10px; font-size: 16px;">
+          Create Account
+        </button>
+      </p>
+      <p>
+        <center>
+          Already have an account? <a href="index.html">Login</a>
+        </center>
+      </p>
+    </h2>
+  </form>
 
-    if (!email || !password) {
-      alert("Please enter your email and password.");
-      return;
-    }
-    if (password.length < 6) {
-      alert("Password must be at least 6 characters long.");
-      return;
-    }
-    if (password !== confirmPassword) {
-      alert("Passwords do not match!");
-      return;
+  <script>
+    function loadScript(url) {
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = url;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
     }
 
-    try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      if (name) {
-        await updateProfile(userCredential.user, { displayName: name });
+    document.getElementById("registerBtn").addEventListener("click", async function () {
+      var nameEl = document.getElementById("name");
+      var name = nameEl ? nameEl.value.trim() : "";
+      var email = document.getElementById("email").value.trim();
+      var password = document.getElementById("password").value;
+      var confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (!email || !password) {
+        alert("Please enter your email and password.");
+        return;
       }
-      window.location.href = "2.1 ACCONT HAVE BENN CRATED.HTML";
-    } catch (error) {
-      alert("Error: " + error.message);
-    }
-  });
-</script>
+      if (password.length < 6) {
+        alert("Password must be at least 6 characters long.");
+        return;
+      }
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+      }
 
-    </BODY>
+      try {
+        var base = "https://" + ["www", "gstatic", "com"].join(".") + "/firebasejs/10.12.2/";
+        if (!window.firebase) {
+          await loadScript(base + "firebase-app-compat.js");
+          await loadScript(base + "firebase-auth-compat.js");
+        }
+
+        if (!firebase.apps.length) {
+          firebase.initializeApp({
+            apiKey: "AIzaSyDgIHQbllxZPPdq78FXh4dVzF08gcig9Xw",
+            authDomain: ["medical-management-syste-19600", "firebaseapp", "com"].join("."),
+            projectId: "medical-management-syste-19600",
+            storageBucket: ["medical-management-syste-19600", "firebasestorage", "app"].join("."),
+            messagingSenderId: "497747256662",
+            appId: "1:497747256662:web:0e800ad7d9525831f522f7"
+          });
+        }
+
+        var userCredential = await firebase.auth().createUserWithEmailAndPassword(email, password);
+        if (name) {
+          await userCredential.user.updateProfile({ displayName: name });
+        }
+        window.location.href = "2.1 ACCONT HAVE BENN CRATED.HTML";
+      } catch (error) {
+        alert("Registration error: " + error.message);
+      }
+    });
+  </script>
+</BODY>
 </HTML>
